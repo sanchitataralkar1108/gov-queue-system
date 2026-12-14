@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Executive Login | GovQueue System</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="gov-top-bar">
+    <div class="container">
+      <div class="gov-flag-tag">
+        <div class="gov-flag-icon"></div>
+        <span>Government Administration & Executive Oversight Portal</span>
+      </div>
+      <div class="gov-top-links">
+        <a href="../index.html">← Public Portal Home</a>
+        <a href="../citizen/index.html">Citizen Services</a>
+        <a href="../staff/index.html">Staff Counters</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="main-header">
+    <div class="container">
+      <div class="brand-wrapper">
+        <img src="../assets/logo.svg" alt="GovQueue" class="brand-logo">
+        <div class="brand-text">
+          <h1>GovQueue Portal</h1>
+          <span>Central Executive Administration</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="section">
+    <div class="container">
+
+      <div class="form-card" style="max-width: 480px;">
+        <div style="text-align: center; margin-bottom: 2rem;">
+          <div style="width: 56px; height: 56px; background: var(--gov-slate-100); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.75rem; margin: 0 auto 1rem;">
+            🛡️
+          </div>
+          <h2 style="font-size: 1.6rem; color: var(--gov-navy-900);">Administrator Login</h2>
+          <p style="font-size: 0.88rem; color: var(--gov-slate-600);">Secure console for District Magistrates, RTO Officers & Municipal Commissioners.</p>
+        </div>
+
+        <div id="adminLoginError" class="alert alert-danger" style="display: none; margin-bottom: 1.25rem; font-size: 0.88rem;"></div>
+
+        <form onsubmit="handleAdminLogin(event)">
+          <div class="form-group">
+            <label class="form-label" for="adminEmail">Administrator Official Email *</label>
+            <input type="email" id="adminEmail" class="form-control" value="admin@govqueue.in" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="adminPassword">Master Security Password *</label>
+            <input type="password" id="adminPassword" class="form-control" value="" placeholder="Enter password" required autocomplete="current-password">
+          </div>
+
+          <button id="adminLoginBtn" type="submit" class="btn btn-primary btn-block btn-lg" style="margin-top: 1.5rem;">
+            Authenticate Administrator →
+          </button>
+        </form>
+
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="main-footer">
+    <div class="footer-bottom">
+      <div class="container">
+        <span>&copy; 2026 GovQueue System | Administrative Console</span>
+        <span><a href="../index.html" style="color: var(--gov-slate-400);">Public Portal</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/api.js"></script>
+  <script>
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById("adminEmail").value.trim();
+      const password = document.getElementById("adminPassword").value;
+      const errorBox = document.getElementById("adminLoginError");
+      const submitBtn = document.getElementById("adminLoginBtn");
+
+      if (errorBox) errorBox.style.display = "none";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Verifying...";
+      }
+
+      try {
+        let user = null;
+        if (window.GovApi && GovApi.BASE_URL) {
+          try {
+            const res = await GovApi.login(email, password);
+            if (res && res.success && res.data) {
+              user = res.data;
+            } else {
+              const serverErr = new Error(res.message || "Invalid administrator credentials");
+              serverErr.isServerValidation = true;
+              throw serverErr;
+            }
+          } catch (apiErr) {
+            if (apiErr.isServerValidation) throw apiErr;
+          }
+        }
+
+        if (!user) {
+          const normalizedEmail = email.toLowerCase();
+          if ((normalizedEmail === "admin@govqueue.in" || normalizedEmail === "admin@district.gov.in") && password === "admin123") {
+            user = { name: "System Administrator", email, role: "ADMIN" };
+          } else {
+            throw new Error("Invalid administrator email or password.");
+          }
+        }
+
+        sessionStorage.setItem("gov_admin_user", JSON.stringify(user));
+        window.location.href = "dashboard.html";
+      } catch (err) {
+        if (errorBox) {
+          errorBox.style.display = "block";
+          errorBox.textContent = "❌ " + (err.message || "Invalid administrator credentials.");
+        }
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Authenticate Administrator →";
+        }
+      }
+    }
+  </script>
+</body>
+</html>

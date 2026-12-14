@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Official Department Desk QR Signs - GovQueue</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Screen Styles */
+    body {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .no-print-bar {
+      background: #0a2540;
+      color: #ffffff;
+      padding: 1rem 1.5rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .no-print-bar h1 {
+      font-size: 1.15rem;
+      margin: 0;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .no-print-bar .actions {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+    .btn-print {
+      background: #f59e0b;
+      color: #0a2540;
+      font-weight: 700;
+      padding: 0.6rem 1.25rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.15s ease;
+    }
+    .btn-print:hover {
+      background: #d97706;
+      color: #ffffff;
+    }
+    .btn-link {
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 0.85rem;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid #334155;
+      border-radius: 6px;
+    }
+    .btn-link:hover {
+      color: #ffffff;
+      border-color: #64748b;
+    }
+    .page-info-box {
+      max-width: 900px;
+      margin: 1.5rem auto 0 auto;
+      padding: 1rem 1.5rem;
+      background: #e0f2fe;
+      border-left: 4px solid #0284c7;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: #0369a1;
+      line-height: 1.5;
+    }
+    .signs-container {
+      max-width: 960px;
+      margin: 2rem auto 4rem auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      padding: 0 1rem;
+    }
+    /* Individual Sign Card */
+    .desk-sign {
+      background: #ffffff;
+      border: 3px solid #0a2540;
+      border-radius: 12px;
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .desk-sign::before {
+      content: "";
+      position: absolute;
+      top: 6px; left: 6px; right: 6px; bottom: 6px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      pointer-events: none;
+    }
+    .sign-header {
+      border-bottom: 2px solid #0a2540;
+      width: 100%;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .sign-govt-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: #b45309;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+    .sign-office-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0a2540;
+      line-height: 1.25;
+      margin: 0;
+    }
+    .sign-dept-sub {
+      font-size: 0.8rem;
+      color: #64748b;
+      margin-top: 0.2rem;
+      font-weight: 500;
+    }
+    .sign-desk-badge {
+      background: #0a2540;
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.35rem 1rem;
+      border-radius: 20px;
+      margin: 0.5rem 0 1rem 0;
+      display: inline-block;
+      letter-spacing: 0.05em;
+    }
+    .qr-frame {
+      background: #ffffff;
+      padding: 0.75rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.75rem;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.03);
+    }
+    .qr-frame svg {
+      display: block;
+      width: 180px;
+      height: 180px;
+    }
+    .sign-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #0a2540;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.05em;
+    }
+    .sign-officer {
+      font-size: 0.78rem;
+      color: #475569;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+    .sign-instructions {
+      font-size: 0.72rem;
+      color: #0369a1;
+      background: #f0f9ff;
+      border-radius: 6px;
+      padding: 0.5rem 0.75rem;
+      line-height: 1.4;
+      text-align: center;
+      border: 1px solid #bae6fd;
+      width: 90%;
+    }
+
+    /* Print Styles for A4 Paper */
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      .no-print-bar, .page-info-box {
+        display: none !important;
+      }
+      .signs-container {
+        margin: 0 !important;
+        padding: 0 !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 1.5cm !important;
+        max-width: 100% !important;
+      }
+      .desk-sign {
+        page-break-inside: avoid;
+        box-shadow: none !important;
+        border: 2.5pt solid #000000 !important;
+        padding: 1cm 0.75cm !important;
+      }
+      .desk-sign::before {
+        display: none !important;
+      }
+      .sign-govt-tag {
+        color: #000000 !important;
+      }
+      .sign-office-title {
+        color: #000000 !important;
+      }
+      .sign-desk-badge {
+        background: #000000 !important;
+        color: #ffffff !important;
+      }
+      .sign-code {
+        color: #000000 !important;
+        border-color: #000000 !important;
+      }
+      .sign-instructions {
+        background: #f8fafc !important;
+        color: #000000 !important;
+        border: 1pt solid #94a3b8 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Action Bar (Hidden on print) -->
+  <div class="no-print-bar">
+    <h1>🏛️ Official Counter Desk QR Signs</h1>
+    <div class="actions">
+      <a href="admin/dashboard.html" class="btn-link">← Admin Console</a>
+      <a href="citizen/scan.html" class="btn-link">📱 Citizen Scanner</a>
+      <button class="btn-print" onclick="window.print()">
+        🖨️ Print Signs (Ctrl + P)
+      </button>
+    </div>
+  </div>
+
+  <!-- Helpful Instructions for Viva -->
+  <div class="page-info-box">
+    <strong>📋 Instructions for College Demo & Viva:</strong>
+    <ul style="margin: 0.4rem 0 0 1.2rem; padding: 0;">
+      <li>Click <strong>Print Signs (Ctrl + P)</strong> to print these 3 desk signs on paper, or cut them out and place them in front of the external examiner.</li>
+      <li>During the viva demo, you can open the Citizen Portal on your phone, book an appointment, and point your phone camera at one of these signs to demonstrate <strong>real-time desk check-in</strong>!</li>
+      <li>Each QR code below contains the authentic ISO-18004 data matching the backend database.</li>
+    </ul>
+  </div>
+
+  <div class="signs-container">
+
+    <!-- DESK 1: TEHSILDAR / REVENUE -->
+    <div class="desk-sign">
+      <div class="sign-header">
+        <div class="sign-govt-tag">Government of Public Services</div>
+        <h2 class="sign-office-title">Tehsildar / Revenue Office</h2>
+        <div class="sign-dept-sub">Certificates & Social Welfare</div>
+      </div>
+      <div class="sign-desk-badge">COUNTER 01</div>
+      
+      <div class="qr-frame" id="qr-desk-1">
+        <!-- Rendered via JS -->
+      </div>
+
+      <div class="sign-code">GOV-TEH-DESK-01</div>
+      <div class="sign-officer">Officer: R. Sharma (Nayab Tehsildar)</div>
+      <div class="sign-instructions">
+        📲 <strong>Check-In Here:</strong> Scan with your mobile camera or GovQueue scanner to join the live counter queue.
+      </div>
+    </div>
+
+    <!-- DESK 3: RTO TRANSPORT -->
+    <div class="desk-sign">
+      <div class="sign-header">
+        <div class="sign-govt-tag">Government of Public Services</div>
+        <h2 class="sign-office-title">Regional Transport Office (RTO)</h2>
+        <div class="sign-dept-sub">Driving License & Learner Permits</div>
+      </div>
+      <div class="sign-desk-badge">COUNTER 03</div>
+
+      <div class="qr-frame" id="qr-desk-3">
+        <!-- Rendered via JS -->
+      </div>
+
+      <div class="sign-code">GOV-RTO-DESK-03</div>
+      <div class="sign-officer">Officer: A. Verma (Motor Vehicle Inspector)</div>
+      <div class="sign-instructions">
+        📲 <strong>Check-In Here:</strong> Scan with your mobile camera or GovQueue scanner to join the live counter queue.
+      </div>
+    </div>
+
+    <!-- DESK 5: MUNICIPAL CORPORATION -->
+    <div class="desk-sign">
+      <div class="sign-header">
+        <div class="sign-govt-tag">Government of Public Services</div>
+        <h2 class="sign-office-title">Municipal Corporation</h2>
+        <div class="sign-dept-sub">Property Tax & Water Assessment</div>
+      </div>
+      <div class="sign-desk-badge">COUNTER 05</div>
+
+      <div class="qr-frame" id="qr-desk-5">
+        <!-- Rendered via JS -->
+      </div>
+
+      <div class="sign-code">GOV-MUN-DESK-05</div>
+      <div class="sign-officer">Officer: M. Joshi (Superintendent)</div>
+      <div class="sign-instructions">
+        📲 <strong>Check-In Here:</strong> Scan with your mobile camera or GovQueue scanner to join the live counter queue.
+      </div>
+    </div>
+
+    <!-- DESK 2: LAND RECORDS -->
+    <div class="desk-sign">
+      <div class="sign-header">
+        <div class="sign-govt-tag">Government of Public Services</div>
+        <h2 class="sign-office-title">Tehsildar / Revenue Office</h2>
+        <div class="sign-dept-sub">Land Records & Property Mutation</div>
+      </div>
+      <div class="sign-desk-badge">COUNTER 02</div>
+
+      <div class="qr-frame" id="qr-desk-2">
+        <!-- Rendered via JS -->
+      </div>
+
+      <div class="sign-code">GOV-TEH-DESK-02</div>
+      <div class="sign-officer">Officer: S. Patil (Revenue Inspector)</div>
+      <div class="sign-instructions">
+        📲 <strong>Check-In Here:</strong> Scan with your mobile camera or GovQueue scanner to join the live counter queue.
+      </div>
+    </div>
+
+    <!-- DESK 4: VEHICLE REGISTRATION -->
+    <div class="desk-sign">
+      <div class="sign-header">
+        <div class="sign-govt-tag">Government of Public Services</div>
+        <h2 class="sign-office-title">Regional Transport Office (RTO)</h2>
+        <div class="sign-dept-sub">Vehicle Registration & RC Transfer</div>
+      </div>
+      <div class="sign-desk-badge">COUNTER 04</div>
+
+      <div class="qr-frame" id="qr-desk-4">
+        <!-- Rendered via JS -->
+      </div>
+
+      <div class="sign-code">GOV-RTO-DESK-04</div>
+      <div class="sign-officer">Officer: P. Kulkarni (Asst. RTO)</div>
+      <div class="sign-instructions">
+        📲 <strong>Check-In Here:</strong> Scan with your mobile camera or GovQueue scanner to join the live counter queue.
+      </div>
+    </div>
+
+    <!-- DESK 6: TRADE & CIVIC -->
+    <div class="desk-sign">
+      <div class="sign-header">
+        <div class="sign-govt-tag">Government of Public Services</div>
+        <h2 class="sign-office-title">Municipal Corporation</h2>
+        <div class="sign-dept-sub">Trade Licenses & Civic Services</div>
+      </div>
+      <div class="sign-desk-badge">COUNTER 06</div>
+
+      <div class="qr-frame" id="qr-desk-6">
+        <!-- Rendered via JS -->
+      </div>
+
+      <div class="sign-code">GOV-MUN-DESK-06</div>
+      <div class="sign-officer">Officer: K. Shinde (Ward Officer)</div>
+      <div class="sign-instructions">
+        📲 <strong>Check-In Here:</strong> Scan with your mobile camera or GovQueue scanner to join the live counter queue.
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/qr-helper.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const deskCodes = {
+        "qr-desk-1": "GOV-TEH-DESK-01",
+        "qr-desk-2": "GOV-TEH-DESK-02",
+        "qr-desk-3": "GOV-RTO-DESK-03",
+        "qr-desk-4": "GOV-RTO-DESK-04",
+        "qr-desk-5": "GOV-MUN-DESK-05",
+        "qr-desk-6": "GOV-MUN-DESK-06"
+      };
+
+      for (const [elemId, code] of Object.entries(deskCodes)) {
+        const el = document.getElementById(elemId);
+        if (el && window.GovQR) {
+          el.innerHTML = GovQR.generateSVG(code, 180);
+        }
+      }
+    });
+  </script>
+</body>
+</html>

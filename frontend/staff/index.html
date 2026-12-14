@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Counter Login | GovQueue System</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="gov-top-bar">
+    <div class="container">
+      <div class="gov-flag-tag">
+        <div class="gov-flag-icon"></div>
+        <span>Government Employee Portal | Desk Operator Login</span>
+      </div>
+      <div class="gov-top-links">
+        <a href="../index.html">← Public Portal Home</a>
+        <a href="../citizen/index.html">Citizen Services</a>
+        <a href="../admin/index.html">Admin Console</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="main-header">
+    <div class="container">
+      <div class="brand-wrapper">
+        <img src="../assets/logo.svg" alt="GovQueue" class="brand-logo">
+        <div class="brand-text">
+          <h1>GovQueue Portal</h1>
+          <span>Department Desk Counter Console</span>
+        </div>
+      </div>
+      <div class="main-nav">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="../citizen/index.html" class="nav-link">Citizen Portal</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="section">
+    <div class="container">
+
+      <div class="form-card" style="max-width: 580px;">
+        <div style="text-align: center; margin-bottom: 2rem;">
+          <div style="width: 56px; height: 56px; background: #fffbeb; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; font-size: 1.75rem; margin: 0 auto 1rem;">
+            💼
+          </div>
+          <h2 style="font-size: 1.6rem; color: var(--gov-navy-900);">Government Desk Officer Login</h2>
+          <p style="font-size: 0.88rem; color: var(--gov-slate-600);">Select your assigned department counter to start calling citizen queue tokens.</p>
+        </div>
+
+        <div id="loginErrorBox" class="alert alert-danger" style="display: none; margin-bottom: 1.25rem; font-size: 0.88rem;"></div>
+
+        <form onsubmit="handleStaffLogin(event)">
+          <div class="form-group">
+            <label class="form-label" for="staffDeskSelect">Select Your Assigned Counter Desk *</label>
+            <select id="staffDeskSelect" class="form-control" onchange="onStaffDeskChange(this.value)" required>
+              <option value="desk-1" selected>Desk 1 - Tehsildar Office (Nayab Tehsildar Sharma - Certificates)</option>
+              <option value="desk-2">Desk 2 - Tehsildar Office (RI Patil - Land Records)</option>
+              <option value="desk-3">Desk 3 - RTO Office (MVI Verma - Driving Licenses)</option>
+              <option value="desk-4">Desk 4 - RTO Office (ARTO Kulkarni - Vehicle RC & NOC)</option>
+              <option value="desk-5">Desk 5 - Municipal Corp (Tax Supt Joshi - Property Tax)</option>
+              <option value="desk-6">Desk 6 - Municipal Corp (Health Officer Shinde - Vital Records)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="staffUsername">Official Government Email / Officer ID *</label>
+            <input type="email" id="staffUsername" class="form-control" value="sharma@district.gov.in" placeholder="e.g. sharma@district.gov.in" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="staffPassword">Staff Security Password *</label>
+            <input type="password" id="staffPassword" class="form-control" value="" placeholder="Enter password" required autocomplete="current-password">
+          </div>
+
+          <button id="staffLoginBtn" type="submit" class="btn btn-secondary btn-block btn-lg" style="margin-top: 1.5rem;">
+            Authenticate & Open Counter Console →
+          </button>
+        </form>
+
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="main-footer">
+    <div class="footer-bottom">
+      <div class="container">
+        <span>&copy; 2026 GovQueue System | Department Counter Terminal</span>
+        <span><a href="../index.html" style="color: var(--gov-slate-400);">Public Portal</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/script.js"></script>
+  <script>
+    const deskOfficerDirectory = {
+      "desk-1": { email: "sharma@district.gov.in", pass: "sharma123", name: "Officer R. Sharma" },
+      "desk-2": { email: "patil@district.gov.in", pass: "patil123", name: "Officer S. Patil" },
+      "desk-3": { email: "verma@rto.gov.in", pass: "verma123", name: "Officer A. Verma" },
+      "desk-4": { email: "kulkarni@rto.gov.in", pass: "kulkarni123", name: "Officer P. Kulkarni" },
+      "desk-5": { email: "joshi@municipal.gov.in", pass: "joshi123", name: "Officer M. Joshi" },
+      "desk-6": { email: "shinde@municipal.gov.in", pass: "shinde123", name: "Officer K. Shinde" }
+    };
+
+    function onStaffDeskChange(deskId) {
+      const officer = deskOfficerDirectory[deskId];
+      if (officer) {
+        document.getElementById("staffUsername").value = officer.email;
+        const passInput = document.getElementById("staffPassword");
+        passInput.value = "";
+        passInput.focus();
+      }
+    }
+
+    async function handleStaffLogin(e) {
+      e.preventDefault();
+      const deskId = document.getElementById("staffDeskSelect").value;
+      const email = document.getElementById("staffUsername").value.trim();
+      const password = document.getElementById("staffPassword").value;
+      const errorBox = document.getElementById("loginErrorBox");
+      const submitBtn = document.getElementById("staffLoginBtn");
+
+      if (errorBox) errorBox.style.display = "none";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Verifying Credentials...";
+      }
+
+      try {
+        let authUser = null;
+        if (window.GovApi && GovApi.BASE_URL) {
+          try {
+            const res = await GovApi.login(email, password);
+            if (res && res.success && res.data) {
+              authUser = res.data;
+            } else {
+              const serverErr = new Error(res.message || "Invalid email or password");
+              serverErr.isServerValidation = true;
+              throw serverErr;
+            }
+          } catch (apiErr) {
+            if (apiErr.isServerValidation) throw apiErr;
+          }
+        }
+
+        if (!authUser) {
+          const officer = deskOfficerDirectory[deskId];
+          if ((officer && email.toLowerCase() === officer.email && password === officer.pass) ||
+              (email.toLowerCase() === "officer1@district.gov.in" && password === "staff123")) {
+            authUser = { name: officer ? officer.name : "Officer", email, role: "STAFF", assignedDeskId: deskId };
+          } else {
+            throw new Error("Invalid officer email or password.");
+          }
+        }
+
+        // Store authenticated staff session
+        sessionStorage.setItem("gov_staff_user", JSON.stringify(authUser));
+        sessionStorage.setItem("gov_staff_desk", deskId);
+        window.location.href = `dashboard.html?desk=${deskId}`;
+      } catch (err) {
+        if (errorBox) {
+          errorBox.style.display = "block";
+          errorBox.textContent = "❌ Authentication Failed: " + (err.message || "Invalid officer email or password.");
+        }
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Authenticate & Open Counter Console →";
+        }
+      }
+    }
+  </script>
+</body>
+</html>

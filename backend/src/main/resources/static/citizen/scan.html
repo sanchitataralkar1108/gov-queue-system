@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desk QR Scanner | Citizen Office Arrival | GovQueue</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="gov-top-bar">
+    <div class="container">
+      <div class="gov-flag-tag">
+        <div class="gov-flag-icon"></div>
+        <span>Citizen On-Site Arrival & Desk QR Check-In</span>
+      </div>
+      <div class="gov-top-links">
+        <a href="index.html">← Citizen Home</a>
+        <a href="../index.html">Main Portal</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="main-header">
+    <div class="container">
+      <div class="brand-wrapper">
+        <img src="../assets/logo.svg" alt="GovQueue" class="brand-logo">
+        <div class="brand-text">
+          <h1>GovQueue Portal</h1>
+          <span>Public Service Queue & Appointment System</span>
+        </div>
+      </div>
+      <div class="main-nav">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="book.html" class="nav-link">Book Appointment</a>
+        <a href="scan.html" class="nav-link active">Scan Desk QR</a>
+        <a href="queue.html" class="nav-link">Track Token</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="section">
+    <div class="container">
+
+      <div class="section-header" style="margin-bottom: 2rem;">
+        <span class="section-tag">Step 3: On-Site Check-In</span>
+        <h2>Scan Department Desk QR Code</h2>
+        <p>Arrived at the government office? Walk to your relevant department counter and scan the QR code displayed on the desk sign.</p>
+      </div>
+
+      <!-- Scanner Simulation Box -->
+      <!-- Authentic Citizen Verification & Scanner Box -->
+      <div class="qr-scanner-card">
+        
+        <!-- Step A: Identity Verification -->
+        <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 1.25rem; margin-bottom: 1.5rem; text-align: left;">
+          <h4 style="font-size: 1rem; color: var(--gov-navy-900); margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem;">
+            <span>👤</span> Step 1: Citizen Identification
+          </h4>
+
+          <div style="display: flex; gap: 1.5rem; margin-bottom: 1rem; flex-wrap: wrap;">
+            <label style="display: flex; align-items: center; gap: 0.4rem; font-size: 0.88rem; font-weight: 600; cursor: pointer;">
+              <input type="radio" name="citizenType" id="typeBooking" value="booking" checked onchange="toggleCitizenType()">
+              I have an Online Booking ID
+            </label>
+            <label style="display: flex; align-items: center; gap: 0.4rem; font-size: 0.88rem; font-weight: 600; cursor: pointer;">
+              <input type="radio" name="citizenType" id="typeWalkin" value="walkin" onchange="toggleCitizenType()">
+              Walk-in (No Online Booking)
+            </label>
+          </div>
+
+          <!-- Section 1: Online Booking Lookup -->
+          <div id="bookingLookupSection">
+            <label class="form-label" for="bookingIdInput">Enter Booking Reference ID:</label>
+            <div style="display: flex; gap: 0.5rem;">
+              <input type="text" id="bookingIdInput" class="form-control" placeholder="e.g. BK-8942" style="text-transform: uppercase;">
+              <button type="button" id="verifyBookingBtn" class="btn btn-primary" onclick="verifyEnteredBooking()">
+                Verify Booking
+              </button>
+            </div>
+            <div id="verifiedBookingBadge" style="display: none; margin-top: 0.75rem; padding: 0.75rem; background: #ecfdf5; border: 1px solid #6ee7b7; border-radius: 6px; font-size: 0.85rem; color: #065f46;">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Section 2: Walk-In Details (hidden by default) -->
+          <div id="walkinSection" style="display: none;">
+            <div class="form-group" style="margin-bottom: 0.75rem;">
+              <label class="form-label" for="scanCitizenName">Full Name of Applicant: <span style="color: red;">*</span></label>
+              <input type="text" id="scanCitizenName" class="form-control" placeholder="Enter your full name (e.g. Aarav Sharma)">
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="scanServiceName">Required Department Service:</label>
+              <select id="scanServiceName" class="form-control">
+                <option value="Income Certificate">Income Certificate (Tehsildar)</option>
+                <option value="Caste & Community Certificate">Caste & Community Certificate (Tehsildar)</option>
+                <option value="Domicile / Residence Certificate">Domicile / Residence Certificate (Tehsildar)</option>
+                <option value="Driving License Renewal">Driving License Renewal (RTO)</option>
+                <option value="Learner License Test">Learner License Test (RTO)</option>
+                <option value="Property Tax Payment">Property Tax Payment (Municipal)</option>
+                <option value="General Public Counter Inquiry">General Public Counter Inquiry</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step B: Scan Physical Desk QR -->
+        <div style="text-align: left; margin-bottom: 0.5rem;">
+          <h4 style="font-size: 1rem; color: var(--gov-navy-900); display: flex; align-items: center; gap: 0.5rem;">
+            <span>📷</span> Step 2: Scan Counter QR Code
+          </h4>
+          <p style="font-size: 0.8rem; color: var(--gov-slate-500); margin: 0 0 1rem 0;">
+            Point your camera at the printed QR code displayed at the official counter sign to check in.
+          </p>
+        </div>
+
+        <!-- Camera Viewfinder -->
+        <div class="qr-viewfinder" id="viewfinderBox" style="position: relative; overflow: hidden;">
+          <video id="cameraVideo" style="display: none; width: 100%; height: 100%; object-fit: cover; position: absolute; top: 0; left: 0;" playsinline autoplay muted></video>
+          <div class="scanner-laser-line"></div>
+          <div id="viewfinderPlaceholder" style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%;">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--gov-navy-700)" stroke-width="1.5">
+              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+              <circle cx="12" cy="13" r="4"/>
+            </svg>
+            <span style="font-size: 0.75rem; color: var(--gov-slate-500); margin-top: 0.5rem; font-weight: 600;">
+              Aim Camera at Counter Desk Signboard (e.g. GOV-TEH-DESK-01)
+            </span>
+          </div>
+        </div>
+
+        <button id="toggleCameraBtn" type="button" class="btn btn-primary btn-block" style="max-width: 420px; margin: 0 auto 1.25rem; font-weight: 700;">
+          🎥 Start Live Device Camera Scanner
+        </button>
+
+        <!-- Manual Desk Code Fallback -->
+        <div style="margin: 1.25rem 0 0.75rem; position: relative;">
+          <hr style="border: 0; border-top: 1px solid var(--gov-slate-200);">
+          <span style="position: absolute; top: -10px; left: 50%; transform: translateX(-50%); background: white; padding: 0 10px; font-size: 0.75rem; color: var(--gov-slate-500); font-weight: 600;">
+            OR ENTER COUNTER CODE PRINTED ON SIGN
+          </span>
+        </div>
+
+        <div style="display: flex; gap: 0.5rem; max-width: 420px; margin: 0 auto 1.5rem;">
+          <input type="text" id="manualQrInput" class="form-control" placeholder="e.g. GOV-TEH-DESK-01" style="text-transform: uppercase;">
+          <button id="manualQrBtn" class="btn btn-outline" type="button">Check In</button>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="main-footer">
+    <div class="footer-bottom">
+      <div class="container">
+        <span>&copy; 2026 GovQueue Portal | Department of Public Services</span>
+        <span><a href="queue.html" style="color: var(--gov-slate-400);">Go to Live Queue Tracker →</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/qr-helper.js"></script>
+  <script src="../js/jsQR.js"></script>
+  <script src="../js/script.js"></script>
+  <script src="js/citizen.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      initDeskScanner();
+    });
+  </script>
+</body>
+</html>

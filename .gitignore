@@ -1,0 +1,18 @@
+# Maven & Java Build Artifacts
+backend/target/
+*.jar
+*.war
+*.ear
+*.class
+hs_err_pid*
+
+# Vercel
+.vercel
+
+# IDE & OS Files
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+*.log

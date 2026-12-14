@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Office Appointment | GovQueue Portal</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="gov-top-bar">
+    <div class="container">
+      <div class="gov-flag-tag">
+        <div class="gov-flag-icon"></div>
+        <span>Citizen Appointment Booking System</span>
+      </div>
+      <div class="gov-top-links">
+        <a href="index.html">← Citizen Home</a>
+        <a href="../index.html">Main Portal</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="main-header">
+    <div class="container">
+      <div class="brand-wrapper">
+        <img src="../assets/logo.svg" alt="GovQueue" class="brand-logo">
+        <div class="brand-text">
+          <h1>GovQueue Portal</h1>
+          <span>Public Service Queue & Appointment System</span>
+        </div>
+      </div>
+      <div class="main-nav">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="book.html" class="nav-link active">Book Appointment</a>
+        <a href="scan.html" class="nav-link">Scan Desk QR</a>
+        <a href="queue.html" class="nav-link">Track Token</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="section">
+    <div class="container">
+
+      <!-- Booking Wizard Form Container -->
+      <div id="bookingWizardContainer" class="form-card">
+        <div class="wizard-steps">
+          <div class="wizard-step active">
+            <div class="wizard-step-circle">1</div>
+            <div class="wizard-step-label">Office & Service</div>
+          </div>
+          <div class="wizard-step">
+            <div class="wizard-step-circle">2</div>
+            <div class="wizard-step-label">Date & Time</div>
+          </div>
+          <div class="wizard-step">
+            <div class="wizard-step-circle">3</div>
+            <div class="wizard-step-label">Citizen Details</div>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-bottom: 2rem;">
+          <h2 style="font-size: 1.5rem; margin-bottom: 0.35rem;">Schedule Your Office Visit</h2>
+          <p style="font-size: 0.88rem; color: var(--gov-slate-600);">Reserve a dedicated time slot to avoid waiting in physical queues.</p>
+        </div>
+
+        <form id="appointmentForm">
+          <!-- Step 1: Office & Service Selection -->
+          <div class="form-group">
+            <label class="form-label" for="bookingOffice">1. Select Government Office *</label>
+            <select id="bookingOffice" class="form-control" required>
+              <option value="">-- Choose Government Office --</option>
+            </select>
+            <div class="form-help">Choose between Tehsildar/Revenue, RTO, or Municipal Corporation.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="bookingDept">2. Select Department / Branch *</label>
+            <select id="bookingDept" class="form-control" disabled required>
+              <option value="">-- Choose Office First --</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="bookingService">3. Select Government Service *</label>
+            <select id="bookingService" class="form-control" disabled required>
+              <option value="">-- Choose Department First --</option>
+            </select>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label" for="bookingDate">4. Appointment Date *</label>
+              <input type="date" id="bookingDate" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="bookingSlot">5. Preferred Time Slot *</label>
+              <select id="bookingSlot" class="form-control" required>
+                <option value="">-- Choose Slot --</option>
+                <option value="10:00 AM - 10:30 AM">10:00 AM - 10:30 AM (Morning)</option>
+                <option value="10:30 AM - 11:00 AM">10:30 AM - 11:00 AM (Morning)</option>
+                <option value="11:30 AM - 12:00 PM">11:30 AM - 12:00 PM (Noon)</option>
+                <option value="02:00 PM - 02:30 PM">02:00 PM - 02:30 PM (Afternoon)</option>
+                <option value="03:00 PM - 03:30 PM">03:00 PM - 03:30 PM (Afternoon)</option>
+                <option value="04:00 PM - 04:30 PM">04:00 PM - 04:30 PM (Late Slot)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Citizen Identity Details -->
+          <div class="form-group">
+            <label class="form-label" for="citizenName">Full Name of Applicant *</label>
+            <input type="text" id="citizenName" class="form-control" placeholder="e.g. Ramesh Kumar" required>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div class="form-group">
+              <label class="form-label" for="citizenPhone">Mobile Number (for SMS & Alerts) *</label>
+              <input type="tel" id="citizenPhone" class="form-control" placeholder="10-digit mobile" maxlength="10" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="citizenId">Aadhaar / National ID (Optional)</label>
+              <input type="text" id="citizenId" class="form-control" placeholder="XXXX-XXXX-1234">
+            </div>
+          </div>
+
+          <div class="alert alert-info" style="font-size: 0.82rem; margin-top: 1rem;">
+            <span>ℹ️</span>
+            <div>
+              <strong>No Appointment QR Code:</strong> On the day of your appointment, visit the department desk and scan the <strong>physical QR code mounted at the desk</strong> to receive your live queue token.
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg" style="margin-top: 1.5rem;">
+            Confirm & Book Appointment
+          </button>
+        </form>
+      </div>
+
+      <!-- Success Confirmation View (Hidden by default) -->
+      <div id="bookingSuccessContainer" class="form-card" style="display: none; text-align: center;">
+        <div style="width: 60px; height: 60px; background: var(--gov-green-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; color: var(--gov-green); font-size: 2rem;">
+          ✓
+        </div>
+        <h2 style="font-size: 1.6rem; color: var(--gov-navy-900); margin-bottom: 0.5rem;">Appointment Successfully Booked!</h2>
+        <p style="font-size: 0.9rem; color: var(--gov-slate-600); margin-bottom: 1.5rem;">Your government office appointment has been reserved.</p>
+
+        <div style="background: var(--gov-slate-50); border: 1px dashed var(--gov-slate-300); border-radius: var(--radius-md); padding: 1.5rem; text-align: left; margin-bottom: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--gov-slate-200); padding-bottom: 0.75rem; margin-bottom: 0.75rem;">
+            <span style="font-size: 0.85rem; color: var(--gov-slate-500);">Booking Reference:</span>
+            <span id="confBookingId" style="font-family: var(--font-mono); font-weight: 700; color: var(--gov-navy-900);"></span>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.88rem;">
+            <span style="color: var(--gov-slate-500);">Applicant Name:</span>
+            <strong id="confCitizenName"></strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.88rem;">
+            <span style="color: var(--gov-slate-500);">Office:</span>
+            <span id="confOffice"></span>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.88rem;">
+            <span style="color: var(--gov-slate-500);">Department:</span>
+            <span id="confDept"></span>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.88rem;">
+            <span style="color: var(--gov-slate-500);">Service:</span>
+            <strong id="confService"></strong>
+          </div>
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.88rem;">
+            <span style="color: var(--gov-slate-500);">Target Desk:</span>
+            <span id="confDeskTarget" style="font-weight: 700; color: var(--gov-navy-800);"></span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 0.88rem;">
+            <span style="color: var(--gov-slate-500);">Slot:</span>
+            <span id="confDateSlot" style="color: var(--gov-green); font-weight: 700;"></span>
+          </div>
+        </div>
+
+        <div class="alert alert-warning" style="text-align: left; font-size: 0.82rem;">
+          <span>⚠️</span>
+          <div>
+            <strong>Next Step on Arrival:</strong> When you arrive at the office, walk to <strong><span id="confDeskTargetNote">your assigned desk</span></strong> and scan the <strong>Desk QR code</strong> posted on the desk counter to receive your live Queue Token.
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+          <a href="scan.html" class="btn btn-secondary btn-block">📷 Proceed to Office Arrival / Desk Scanner</a>
+          <button class="btn btn-outline" onclick="window.print()">Print Slip</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="main-footer">
+    <div class="footer-bottom">
+      <div class="container">
+        <span>&copy; 2026 GovQueue Portal</span>
+        <span><a href="index.html" style="color: var(--gov-slate-400);">Citizen Portal</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/script.js"></script>
+  <script src="js/citizen.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Set default date to today
+      const dateInput = document.getElementById("bookingDate");
+      if (dateInput) {
+        const today = new Date().toISOString().split("T")[0];
+        dateInput.value = today;
+        dateInput.min = today;
+      }
+      initBookingWizard();
+
+      // Pre-fill applicant details if logged in as citizen
+      const citizenUser = JSON.parse(sessionStorage.getItem("gov_citizen_user") || "null");
+      if (citizenUser) {
+        const nameInput = document.getElementById("citizenName");
+        const phoneInput = document.getElementById("citizenPhone");
+        if (nameInput && citizenUser.name) nameInput.value = citizenUser.name;
+        if (phoneInput && citizenUser.phone) phoneInput.value = citizenUser.phone;
+      }
+    });
+  </script>
+</body>
+</html>

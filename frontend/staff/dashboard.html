@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Staff Counter Console | GovQueue System</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="gov-top-bar">
+    <div class="container">
+      <div class="gov-flag-tag">
+        <div class="gov-flag-icon"></div>
+        <span>Government Counter Operator Terminal | Live Session</span>
+      </div>
+      <div class="gov-top-links">
+        <a href="index.html">Change Desk</a>
+        <a href="../citizen/queue.html" target="_blank" style="color: var(--gov-saffron);">Open Citizen Tracker in New Tab ↗</a>
+        <a href="../index.html">Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="main-header">
+    <div class="container">
+      <div class="brand-wrapper">
+        <img src="../assets/logo.svg" alt="GovQueue" class="brand-logo">
+        <div class="brand-text">
+          <h1 id="deskTitle">Desk 1 - Revenue Certificates</h1>
+          <span id="deskOfficeName">Tehsildar / Taluk Revenue Office</span>
+        </div>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 1rem;">
+        <div style="text-align: right;">
+          <div id="deskOfficerName" style="font-weight: 700; font-size: 0.95rem; color: var(--gov-navy-900);">Officer R. Sharma</div>
+          <div style="font-size: 0.78rem; color: var(--gov-green); font-weight: 600;">● COUNTER ACTIVE</div>
+        </div>
+
+        <div style="width: 1px; height: 32px; background: var(--gov-slate-200); margin: 0 0.5rem;"></div>
+
+        <select id="staffDeskSwitcher" class="form-control" style="font-size: 0.85rem; padding: 0.4rem 0.75rem; width: auto;">
+          <!-- Populated dynamically -->
+        </select>
+
+        <button type="button" class="btn btn-outline btn-sm" onclick="handleStaffLogout()" style="color: #b91c1c; border-color: #fca5a5; font-size: 0.82rem; padding: 0.35rem 0.75rem;">
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content" style="max-width: 1200px; margin: 0 auto;">
+    
+    <!-- Top Counter Metrics -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-card-title">Citizens In Queue</div>
+        <div id="deskWaitingCount" class="kpi-card-value" style="color: var(--gov-saffron-dark);">0</div>
+        <div class="kpi-card-hint">Waiting at counter</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-card-title">Served Today</div>
+        <div id="deskCompletedCount" class="kpi-card-value" style="color: var(--gov-green);">0</div>
+        <div class="kpi-card-hint">Completed consultations</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-card-title">Average Service Time</div>
+        <div class="kpi-card-value">~9m</div>
+        <div class="kpi-card-hint" style="color: var(--gov-slate-500);">Target: 12 mins</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-card-title">Counter Status</div>
+        <div class="kpi-card-value" style="font-size: 1.5rem; color: var(--gov-navy-800);">OPERATIONAL</div>
+        <div class="kpi-card-hint">Ready for tokens</div>
+      </div>
+    </div>
+
+    <!-- Active Serving Console & Queue Controls -->
+    <div style="display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2rem; margin-bottom: 2.5rem;">
+      
+      <!-- Currently Serving Card -->
+      <div class="form-card" style="margin: 0; max-width: none; border-top: 5px solid var(--gov-navy-800);">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--gov-slate-200); padding-bottom: 1rem; margin-bottom: 1.5rem;">
+          <h3 style="font-size: 1.15rem; color: var(--gov-navy-900);">
+            Currently at Counter
+          </h3>
+          <span class="pulse-indicator">
+            <span class="pulse-dot"></span> In Consultation
+          </span>
+        </div>
+
+        <div style="text-align: center; margin-bottom: 2rem;">
+          <div style="font-size: 0.85rem; font-weight: 700; color: var(--gov-slate-500); text-transform: uppercase;">
+            ACTIVE TOKEN
+          </div>
+          <div id="servingTokenNumber" class="token-display-number" style="font-size: 4.25rem; color: var(--gov-navy-800); margin: 0.25rem 0;">
+            IDLE
+          </div>
+          <div id="servingCitizenName" style="font-size: 1.35rem; font-weight: 700; color: var(--gov-slate-800);">
+            No citizen currently at counter
+          </div>
+          <div id="servingServiceName" style="font-size: 0.95rem; color: var(--gov-slate-600); margin-top: 0.25rem;">
+            Click 'CALL NEXT' to call the first waiting citizen.
+          </div>
+          <div style="font-size: 0.8rem; color: var(--gov-slate-400); margin-top: 0.5rem;">
+            Called at: <span id="servingSince">--</span>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+          <button id="staffCallNextBtn" class="btn btn-primary btn-lg" style="background: var(--gov-navy-800);">
+            📢 CALL NEXT CITIZEN
+          </button>
+          <button id="staffCompleteBtn" class="btn btn-success btn-lg">
+            ✓ SERVICE COMPLETED
+          </button>
+        </div>
+
+        <div style="display: flex; gap: 0.75rem;">
+          <button id="staffAnnounceBtn" class="btn btn-outline btn-block btn-sm">
+            🔔 Re-Announce / Call Chime
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Desk Information & Instructions -->
+      <div style="display: flex; flex-direction: column; gap: 1rem;">
+        <div class="alert alert-info" style="margin: 0;">
+          <div>
+            <h4 style="font-size: 0.95rem; margin-bottom: 0.25rem;">Operator Flow Instructions</h4>
+            <ol style="font-size: 0.82rem; padding-left: 1.25rem; line-height: 1.6; color: var(--gov-slate-700);">
+              <li>Citizens check in by scanning your desk QR sign at the counter.</li>
+              <li>When ready, click <strong>"CALL NEXT CITIZEN"</strong>. The system will advance the next waiting token to your counter.</li>
+              <li>Perform the certificate/verification service for the citizen.</li>
+              <li>Click <strong>"SERVICE COMPLETED"</strong> once the interaction finishes.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Counter's Official Physical Signboard -->
+        <div style="background: var(--white); border: 2px solid var(--gov-navy-800); border-radius: var(--radius-md); padding: 1.25rem; text-align: center; box-shadow: var(--shadow-sm);">
+          <div style="font-size: 0.72rem; font-weight: 700; color: var(--gov-saffron-dark); letter-spacing: 0.05em; text-transform: uppercase;">
+            Counter Physical Signboard
+          </div>
+          <h4 id="deskSignTitle" style="font-size: 0.95rem; margin: 0.25rem 0 0.5rem; color: var(--gov-navy-900);">
+            Counter Signboard
+          </h4>
+          <div id="staffDeskQrFrame" style="margin: 0.5rem auto; display: inline-block; padding: 6px; background: white; border: 1px solid #cbd5e1; border-radius: 6px;">
+            <!-- Rendered SVG QR -->
+          </div>
+          <div id="staffDeskQrCode" style="font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700; color: var(--gov-navy-900);">
+            GOV-TEH-DESK-01
+          </div>
+          <p style="font-size: 0.75rem; color: var(--gov-slate-500); margin: 0.35rem 0 0.75rem;">
+            Citizens physically scan this QR code displayed on your counter to join your queue.
+          </p>
+          <a href="../print-qr-signs.html" target="_blank" class="btn btn-outline btn-sm btn-block">
+            🖨️ Open Full A4 Printable Signs
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Live Queue Table for This Desk -->
+    <div style="background: var(--white); border: 1px solid var(--gov-slate-200); border-radius: var(--radius-lg); padding: 1.5rem; box-shadow: var(--shadow-sm);">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+        <div>
+          <h3 style="font-size: 1.15rem; color: var(--gov-navy-900);">Waiting Queue for This Counter</h3>
+          <p style="font-size: 0.82rem; color: var(--gov-slate-500);">Citizens registered and waiting to be called.</p>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="refreshStaffDesk(); showToast('Queue refreshed', 'info');">
+          ↻ Refresh List
+        </button>
+      </div>
+
+      <div class="data-table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Queue Position</th>
+              <th>Token Number</th>
+              <th>Citizen Name</th>
+              <th>Requested Service</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="deskQueueTableBody">
+            <!-- Populated via staff.js -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="main-footer">
+    <div class="footer-bottom">
+      <div class="container">
+        <span>&copy; 2026 GovQueue System | Staff Counter Terminal</span>
+        <span><a href="../index.html" style="color: var(--gov-slate-400);">Return to Main Portal</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/qr-helper.js"></script>
+  <script src="../js/script.js"></script>
+  <script src="js/staff.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      initStaffDashboard();
+    });
+  </script>
+</body>
+</html>

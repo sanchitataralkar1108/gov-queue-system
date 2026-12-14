@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Citizen Portal | GovQueue System</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="gov-top-bar">
+    <div class="container">
+      <div class="gov-flag-tag">
+        <div class="gov-flag-icon"></div>
+        <span>Government Digital Services | Citizen Portal</span>
+      </div>
+      <div class="gov-top-links">
+        <a href="../index.html">← Return to Homepage</a>
+        <a href="../staff/index.html">Staff Login</a>
+        <a href="../admin/index.html">Admin Portal</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="main-header">
+    <div class="container">
+      <div class="brand-wrapper">
+        <img src="../assets/logo.svg" alt="GovQueue" class="brand-logo">
+        <div class="brand-text">
+          <h1>Citizen Services Portal</h1>
+          <span>Government Office Queue Management System</span>
+        </div>
+      </div>
+
+      <div class="main-nav">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="book.html" class="nav-link">Book Appointment</a>
+        <a href="scan.html" class="nav-link">Scan Desk QR</a>
+        <a href="queue.html" class="nav-link">Track Token</a>
+      </div>
+
+      <div class="nav-actions">
+        <a href="book.html" class="btn btn-primary">Book New Slot</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="section">
+    <div class="container">
+      
+      <div class="section-header" style="margin-bottom: 2.5rem;">
+        <span class="section-tag">Citizen Self-Service Hub</span>
+        <h2>Welcome to Citizen Digital Services</h2>
+        <p>Book public office appointments, check in at department desks via QR code, and track your live queue token without standing in lines.</p>
+      </div>
+
+      <!-- Citizen Authentication Card -->
+      <div id="citizenAuthCard" style="max-width: 480px; margin: 0 auto 2.5rem; background: var(--white); border: 1px solid var(--gov-slate-200); border-radius: var(--radius-lg); padding: 1.75rem; box-shadow: var(--shadow-sm);">
+        <div id="citizenLoggedOutView">
+          <div style="border-bottom: 1px solid var(--gov-slate-200); padding-bottom: 0.75rem; margin-bottom: 1.25rem;">
+            <h4 style="font-size: 1.15rem; color: var(--gov-navy-900); margin: 0; text-align: left;">
+              Citizen Login
+            </h4>
+          </div>
+          <div style="display: flex; gap: 0.75rem; margin-bottom: 1.5rem;">
+            <button type="button" id="tabCitizenLogin" class="btn btn-primary btn-sm" style="flex: 1;" onclick="showCitizenAuthTab('login')">
+              Sign In
+            </button>
+            <button type="button" id="tabCitizenRegister" class="btn btn-outline btn-sm" style="flex: 1;" onclick="showCitizenAuthTab('register')">
+              New Registration
+            </button>
+          </div>
+
+          <div id="citizenLoginError" class="alert alert-danger" style="display: none; font-size: 0.85rem; margin-bottom: 1rem;"></div>
+
+          <!-- Tab A: Login Form (Inputs one below the other) -->
+          <form id="citizenLoginForm" onsubmit="handleCitizenLogin(event)" style="text-align: left;">
+            <div class="form-group" style="margin-bottom: 1rem;">
+              <label class="form-label" for="citizenEmailInput">Email Address *</label>
+              <input type="email" id="citizenEmailInput" class="form-control" value="" placeholder="e.g. sanchit@gmail.com" required>
+            </div>
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+              <label class="form-label" for="citizenPasswordInput">Password *</label>
+              <input type="password" id="citizenPasswordInput" class="form-control" value="" placeholder="Enter password" required autocomplete="current-password">
+            </div>
+            <button id="citizenLoginBtn" type="submit" class="btn btn-primary btn-block btn-lg">
+              Sign In
+            </button>
+          </form>
+
+          <!-- Tab B: Registration Form (Inputs one below the other) -->
+          <form id="citizenRegisterForm" onsubmit="handleCitizenRegister(event)" style="display: none; text-align: left;">
+            <div class="form-group" style="margin-bottom: 0.9rem;">
+              <label class="form-label" for="regNameInput">Full Name *</label>
+              <input type="text" id="regNameInput" class="form-control" placeholder="e.g. Sanchit Patil" required>
+            </div>
+            <div class="form-group" style="margin-bottom: 0.9rem;">
+              <label class="form-label" for="regPhoneInput">Mobile Number *</label>
+              <input type="tel" id="regPhoneInput" class="form-control" placeholder="10-digit mobile number" maxlength="10" required>
+            </div>
+            <div class="form-group" style="margin-bottom: 0.9rem;">
+              <label class="form-label" for="regEmailInput">Email Address *</label>
+              <input type="email" id="regEmailInput" class="form-control" placeholder="e.g. sanchit@gmail.com" required>
+            </div>
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+              <label class="form-label" for="regPasswordInput">Password *</label>
+              <input type="password" id="regPasswordInput" class="form-control" placeholder="Create password" required>
+            </div>
+            <button id="citizenRegBtn" type="submit" class="btn btn-secondary btn-block btn-lg">
+              Register & Sign In
+            </button>
+          </form>
+
+          <div style="font-size: 0.8rem; color: var(--gov-slate-500); margin-top: 1.25rem; text-align: center;">
+            Or proceed to <a href="book.html" style="color: var(--gov-navy-800); font-weight: 600; text-decoration: underline;">Book Appointment as Walk-in Citizen</a>
+          </div>
+        </div>
+
+        <div id="citizenLoggedInView" style="display: none; text-align: left;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+            <div>
+              <div style="font-size: 0.8rem; color: var(--gov-slate-500); font-weight: 600;">Signed In Citizen</div>
+              <h4 id="authCitizenName" style="font-size: 1.15rem; color: var(--gov-navy-900); margin: 0.2rem 0;">Citizen</h4>
+              <div id="authCitizenEmail" style="font-size: 0.82rem; color: var(--gov-slate-500);">citizen@gmail.com</div>
+            </div>
+            <div style="display: flex; gap: 0.5rem;">
+              <a href="book.html" class="btn btn-primary btn-sm">Book Appointment</a>
+              <button type="button" class="btn btn-outline btn-sm" onclick="handleCitizenLogout()" style="color: #b91c1c; border-color: #fca5a5;">Sign Out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Action Cards Grid -->
+      <div class="roles-grid" style="margin-bottom: 3.5rem;">
+        <!-- Card 1: Book -->
+        <div class="role-card role-citizen">
+          <div class="role-icon-wrapper">📅</div>
+          <h3>1. Book Appointment</h3>
+          <p class="role-desc">Schedule your visit in advance for Tehsildar, RTO, or Municipal Corporation offices.</p>
+          <ul class="role-features">
+            <li>Select office, department & service</li>
+            <li>Choose convenient date & time slot</li>
+            <li>Instant booking reference confirmation</li>
+          </ul>
+          <a href="book.html" class="btn btn-primary btn-block">Book Appointment →</a>
+        </div>
+
+        <!-- Card 2: Arrived & Scan QR -->
+        <div class="role-card role-staff">
+          <div class="role-icon-wrapper">📷</div>
+          <h3>2. Arrived at Office?</h3>
+          <p class="role-desc">Scan the physical QR code displayed at the department desk to get your live queue token.</p>
+          <ul class="role-features">
+            <li>ONE QR code per department desk</li>
+            <li>No appointment QR needed</li>
+            <li>Instant electronic token issuance</li>
+          </ul>
+          <a href="scan.html" class="btn btn-secondary btn-block">Scan Desk QR Code →</a>
+        </div>
+
+        <!-- Card 3: Track Live Queue -->
+        <div class="role-card role-admin">
+          <div class="role-icon-wrapper">🎫</div>
+          <h3>3. Track Live Token</h3>
+          <p class="role-desc">View your real-time position in the queue, number of citizens ahead, and estimated wait time.</p>
+          <ul class="role-features">
+            <li>Real-time counter sync</li>
+            <li>Audio/visual alert when called</li>
+            <li>View currently serving token</li>
+          </ul>
+          <a href="queue.html" class="btn btn-outline btn-block">View Live Queue →</a>
+        </div>
+      </div>
+
+      <!-- Instructions & Important Guidelines -->
+      <div class="alert alert-info" style="max-width: 900px; margin: 0 auto 2rem;">
+        <div style="font-size: 1.5rem;">ℹ️</div>
+        <div>
+          <h4 style="font-size: 0.95rem; margin-bottom: 0.25rem; color: var(--gov-navy-900);">
+            Important Rule: How QR Codes Work at Government Offices
+          </h4>
+          <p style="font-size: 0.85rem; color: var(--gov-slate-700); line-height: 1.5;">
+            To ensure complete transparency and prevent queue jumping, <strong>there is NO QR code on your appointment slip</strong>. Instead, <strong>each physical desk in the office has ONE official QR code</strong> mounted on its counter signboard. You scan the desk QR only when you physically arrive at the desk.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="footer-bottom">
+      <div class="container">
+        <span>&copy; 2026 Government Office Queue Management System (GovQueue)</span>
+        <span><a href="../index.html" style="color: var(--gov-slate-400);">Main Portal</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/script.js"></script>
+  <script>
+    function showCitizenAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById("citizenLoginForm").style.display = isLogin ? "block" : "none";
+      document.getElementById("citizenRegisterForm").style.display = isLogin ? "none" : "block";
+      document.getElementById("tabCitizenLogin").className = isLogin ? "btn btn-primary btn-sm" : "btn btn-outline btn-sm";
+      document.getElementById("tabCitizenRegister").className = isLogin ? "btn btn-outline btn-sm" : "btn btn-primary btn-sm";
+      const err = document.getElementById("citizenLoginError");
+      if (err) err.style.display = "none";
+    }
+
+    function getLocalCitizens() {
+      return JSON.parse(localStorage.getItem("gov_local_citizens_v1") || "[]");
+    }
+
+    function saveLocalCitizen(citizen) {
+      const list = getLocalCitizens();
+      const idx = list.findIndex(c => c.email.toLowerCase() === citizen.email.toLowerCase());
+      if (idx >= 0) {
+        list[idx] = citizen;
+      } else {
+        list.push(citizen);
+      }
+      localStorage.setItem("gov_local_citizens_v1", JSON.stringify(list));
+    }
+
+    async function handleCitizenRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById("regNameInput").value.trim();
+      const email = document.getElementById("regEmailInput").value.trim();
+      const phone = document.getElementById("regPhoneInput").value.trim();
+      const password = document.getElementById("regPasswordInput").value;
+      const errorBox = document.getElementById("citizenLoginError");
+      const submitBtn = document.getElementById("citizenRegBtn");
+
+      if (errorBox) errorBox.style.display = "none";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Creating Account...";
+      }
+
+      try {
+        let user = null;
+        if (window.GovApi && GovApi.BASE_URL) {
+          try {
+            const res = await GovApi.register({ name, email, phone, password, role: "CITIZEN" });
+            if (res && res.success && res.data) {
+              user = res.data;
+            } else {
+              const serverErr = new Error(res.message || "Registration failed");
+              serverErr.isServerValidation = true;
+              throw serverErr;
+            }
+          } catch (apiErr) {
+            if (apiErr.isServerValidation) throw apiErr;
+          }
+        }
+
+        if (!user) {
+          const existing = getLocalCitizens().find(c => c.email.toLowerCase() === email.toLowerCase());
+          if (existing) {
+            throw new Error("An account with this email already exists.");
+          }
+          user = { name, email, phone, role: "CITIZEN" };
+          saveLocalCitizen({ name, email, phone, password, role: "CITIZEN" });
+        }
+
+        sessionStorage.setItem("gov_citizen_user", JSON.stringify(user));
+        renderCitizenSession();
+        showToast(`Registration Successful! Welcome, ${user.name}!`, "success");
+      } catch (err) {
+        if (errorBox) {
+          errorBox.style.display = "block";
+          errorBox.textContent = "❌ " + (err.message || "Registration failed. Email may already be in use.");
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Register & Sign In";
+        }
+      }
+    }
+
+    function renderCitizenSession() {
+      const user = JSON.parse(sessionStorage.getItem("gov_citizen_user") || "null");
+      const loggedInView = document.getElementById("citizenLoggedInView");
+      const loggedOutView = document.getElementById("citizenLoggedOutView");
+
+      if (user && loggedInView && loggedOutView) {
+        loggedInView.style.display = "block";
+        loggedOutView.style.display = "none";
+        document.getElementById("authCitizenName").textContent = user.name || "Citizen";
+        document.getElementById("authCitizenEmail").textContent = `${user.email} | Phone: ${user.phone || '--'} | Role: Citizen`;
+      } else if (loggedInView && loggedOutView) {
+        loggedInView.style.display = "none";
+        loggedOutView.style.display = "block";
+      }
+    }
+
+    async function handleCitizenLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById("citizenEmailInput").value.trim();
+      const password = document.getElementById("citizenPasswordInput").value;
+      const errorBox = document.getElementById("citizenLoginError");
+      const submitBtn = document.getElementById("citizenLoginBtn");
+
+      if (errorBox) errorBox.style.display = "none";
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Verifying...";
+      }
+
+      try {
+        let user = null;
+        if (window.GovApi && GovApi.BASE_URL) {
+          try {
+            const res = await GovApi.login(email, password);
+            if (res && res.success && res.data) {
+              user = res.data;
+            } else {
+              const serverErr = new Error(res.message || "Invalid email or password.");
+              serverErr.isServerValidation = true;
+              throw serverErr;
+            }
+          } catch (apiErr) {
+            if (apiErr.isServerValidation) throw apiErr;
+          }
+        }
+
+        if (!user) {
+          if (email.toLowerCase() === "citizen@gmail.com" && password === "citizen123") {
+            user = { name: "Rahul Sen", email, phone: "9876543210", role: "CITIZEN" };
+          } else {
+            const localMatch = getLocalCitizens().find(
+              c => c.email.toLowerCase() === email.toLowerCase() && c.password === password
+            );
+            if (localMatch) {
+              user = { name: localMatch.name, email: localMatch.email, phone: localMatch.phone, role: "CITIZEN" };
+            } else {
+              throw new Error("Invalid citizen email or password.");
+            }
+          }
+        }
+
+        sessionStorage.setItem("gov_citizen_user", JSON.stringify(user));
+        renderCitizenSession();
+        showToast("Signed in as " + user.name, "success");
+      } catch (err) {
+        if (errorBox) {
+          errorBox.style.display = "block";
+          errorBox.textContent = "❌ " + (err.message || "Invalid email or password.");
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Sign In";
+        }
+      }
+    }
+
+    function handleCitizenLogout() {
+      sessionStorage.removeItem("gov_citizen_user");
+      renderCitizenSession();
+      showToast("Signed out", "info");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderCitizenSession();
+    });
+  </script>
+</body>
+</html>

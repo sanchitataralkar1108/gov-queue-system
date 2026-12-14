@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Executive Dashboard | GovQueue System</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="gov-top-bar">
+    <div class="container">
+      <div class="gov-flag-tag">
+        <div class="gov-flag-icon"></div>
+        <span>Government Administration & Executive Oversight Portal</span>
+      </div>
+      <div class="gov-top-links">
+        <a href="../index.html">← Public Portal</a>
+        <a href="index.html">Sign Out</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav class="main-header">
+    <div class="container">
+      <div class="brand-wrapper">
+        <img src="../assets/logo.svg" alt="GovQueue" class="brand-logo">
+        <div class="brand-text">
+          <h1>GovQueue Central Administration</h1>
+          <span>Public Service Queue & Appointment System</span>
+        </div>
+      </div>
+
+      <div class="main-nav">
+        <a href="#overview" class="nav-link active">Overview</a>
+        <a href="#desks-monitor" class="nav-link">Live Desks</a>
+        <a href="#appointments" class="nav-link">Appointments</a>
+        <a href="#qr-manager" class="nav-link">Desk QR Manager</a>
+      </div>
+
+      <div class="nav-actions" style="display: flex; gap: 0.5rem; align-items: center;">
+        <button class="btn btn-outline btn-sm" onclick="renderAdminOverview(); showToast('Data refreshed', 'info');">
+          ↻ Refresh Analytics
+        </button>
+        <button type="button" class="btn btn-outline btn-sm" onclick="handleAdminLogout()" style="color: #b91c1c; border-color: #fca5a5;">
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content" style="max-width: 1200px; margin: 0 auto; padding-top: 2rem;">
+    
+    <!-- Header Strip -->
+    <div class="page-header-strip" id="overview">
+      <div>
+        <h2 style="font-size: 1.75rem; color: var(--gov-navy-900);">District Public Service Command Center</h2>
+        <p style="font-size: 0.9rem; color: var(--gov-slate-600);">Real-time monitoring across Tehsildar, RTO, and Municipal Corporation offices.</p>
+      </div>
+      <div>
+        <span class="pulse-indicator">
+          <span class="pulse-dot"></span> All 3 Offices Online
+        </span>
+      </div>
+    </div>
+
+    <!-- KPI Grid -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-card-title">Total Appointments</div>
+        <div id="kpiTotalApts" class="kpi-card-value">0</div>
+        <div class="kpi-card-hint">Booked for today</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-card-title">Total Tokens Issued</div>
+        <div id="kpiTotalTokens" class="kpi-card-value" style="color: var(--gov-navy-800);">0</div>
+        <div class="kpi-card-hint">Via desk QR scans</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-card-title">Citizens In Queue</div>
+        <div id="kpiTotalWaiting" class="kpi-card-value" style="color: var(--gov-saffron-dark);">0</div>
+        <div class="kpi-card-hint">Currently waiting at desks</div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-card-title">Citizens Served</div>
+        <div id="kpiTotalCompleted" class="kpi-card-value" style="color: var(--gov-green);">0</div>
+        <div class="kpi-card-hint">Completed consultations</div>
+      </div>
+    </div>
+
+    <!-- Live Desks Monitor Section -->
+    <section id="desks-monitor" style="margin-bottom: 3rem;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+        <div>
+          <h3 style="font-size: 1.25rem; color: var(--gov-navy-900);">Live Department Desks & Queue Status</h3>
+          <p style="font-size: 0.85rem; color: var(--gov-slate-600);">Real-time queue load and current serving token per counter.</p>
+        </div>
+      </div>
+
+      <div id="adminDesksGrid" class="offices-grid">
+        <!-- Rendered dynamically by admin.js -->
+      </div>
+    </section>
+
+    <!-- Master Appointments Log Section -->
+    <section id="appointments" style="margin-bottom: 3rem;">
+      <div style="background: var(--white); border: 1px solid var(--gov-slate-200); border-radius: var(--radius-lg); padding: 1.75rem; box-shadow: var(--shadow-sm);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <h3 style="font-size: 1.25rem; color: var(--gov-navy-900);">Today's Citizen Appointments</h3>
+            <p style="font-size: 0.85rem; color: var(--gov-slate-600);">List of online appointment reservations.</p>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 0.5rem;">
+            <label style="font-size: 0.85rem; font-weight: 600; color: var(--gov-slate-700);">Filter Office:</label>
+            <select id="adminOfficeFilter" class="form-control" style="width: auto; padding: 0.4rem 0.75rem; font-size: 0.85rem;">
+              <option value="ALL">All Government Offices</option>
+              <option value="tehsildar">Tehsildar / Revenue</option>
+              <option value="rto">RTO Transport</option>
+              <option value="municipal">Municipal Corporation</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="data-table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Booking ID</th>
+                <th>Citizen Name & Contact</th>
+                <th>Office</th>
+                <th>Service Name</th>
+                <th>Slot Time</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="adminAptsTableBody">
+              <!-- Rendered via admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Desk QR Signboard Manager Section -->
+    <section id="qr-manager" style="margin-bottom: 4rem;">
+      <div style="background: var(--white); border: 1px solid var(--gov-slate-200); border-radius: var(--radius-lg); padding: 1.75rem; box-shadow: var(--shadow-sm);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+          <div>
+            <h3 style="font-size: 1.25rem; color: var(--gov-navy-900);">Official Desk QR Code Signboards</h3>
+            <p style="font-size: 0.85rem; color: var(--gov-slate-600);">
+              Official printable signs displayed at each physical counter. (Citizens scan these to check in).
+            </p>
+          </div>
+          <div style="display: flex; gap: 0.5rem;">
+            <a href="../print-qr-signs.html" target="_blank" class="btn btn-primary btn-sm" style="text-decoration: none;">
+              🖨️ Open Full Printable Signs
+            </a>
+            <button class="btn btn-outline btn-sm" onclick="window.print()">
+              Quick Print
+            </button>
+          </div>
+        </div>
+
+        <div id="adminQrSheet" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.5rem;">
+          <!-- Dynamically populated with SVG QR codes -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="main-footer">
+    <div class="footer-bottom">
+      <div class="container">
+        <span>&copy; 2026 GovQueue System | Central Administrative Console</span>
+        <span><a href="../index.html" style="color: var(--gov-slate-400);">Public Portal</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/store.js"></script>
+  <script src="../js/qr-helper.js"></script>
+  <script src="../js/script.js"></script>
+  <script src="js/admin.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      initAdminDashboard();
+    });
+  </script>
+</body>
+</html>

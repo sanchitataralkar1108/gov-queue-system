@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
+  <defs>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f2e5a" />
+      <stop offset="100%" stop-color="#1e40af" />
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Outer Shield Crest -->
+  <path d="M 50,5 L 88,18 C 88,60 50,88 50,95 C 50,88 12,60 12,18 Z" 
+        fill="url(#shieldGrad)" stroke="#f59e0b" stroke-width="2.5" />
+
+  <!-- Inner Trim Line -->
+  <path d="M 50,11 L 82,22 C 82,57 50,81 50,88 C 50,81 18,57 18,22 Z" 
+        fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.2" />
+
+  <!-- Government Pillar / Gate Graphic -->
+  <path d="M 32,32 L 68,32 L 64,26 L 36,26 Z" fill="#ffffff" />
+  <rect x="36" y="34" width="5" height="24" rx="1.5" fill="#e2e8f0" />
+  <rect x="47.5" y="34" width="5" height="24" rx="1.5" fill="#e2e8f0" />
+  <rect x="59" y="34" width="5" height="24" rx="1.5" fill="#e2e8f0" />
+  <rect x="28" y="58" width="44" height="4" rx="1" fill="#ffffff" />
+
+  <!-- Modern Digital Flow / Queue Token Badge -->
+  <circle cx="50" cy="72" r="13" fill="url(#goldGrad)" stroke="#ffffff" stroke-width="2" />
+  <path d="M 45,72 L 49,76 L 56,68" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Tricolor Accent Ribbons on Top -->
+  <path d="M 40,16 Q 50,13 60,16" stroke="#ff9933" stroke-width="2" fill="none" stroke-linecap="round" />
+  <path d="M 42,19 Q 50,16 58,19" stroke="#ffffff" stroke-width="1.5" fill="none" stroke-linecap="round" />
+  <path d="M 44,22 Q 50,19 56,22" stroke="#138808" stroke-width="2" fill="none" stroke-linecap="round" />
+</svg>
